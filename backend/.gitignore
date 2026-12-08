@@ -1,0 +1,37 @@
+﻿# Build output
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+# Rider
+.idea/
+
+# User-specific settings
+appsettings.Development.json
+appsettings.*.json
+!appsettings.example.json
+
+# Secrets and credentials
+secrets.json
+*.pfx
+*.p12
+*.key
+*.pem
+*.publishsettings
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Test results
+TestResults/
+coverage/
