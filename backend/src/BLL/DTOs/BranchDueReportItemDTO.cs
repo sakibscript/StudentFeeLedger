@@ -13,6 +13,8 @@ namespace BLL.DTOs
 
         public string? Address { get; set; }
 
+        public string ProgramName { get; set; } = string.Empty;
+
         public decimal TotalPayable { get; set; }
 
         public decimal TotalPaid { get; set; }

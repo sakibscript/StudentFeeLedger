@@ -47,6 +47,7 @@ public class DailyCollectionRepo : IDailyCollectionRepo
         return await _context.PaymentReversals
             .AsNoTracking()
             .Include(x => x.Payment)
+                .ThenInclude(x => x.Student)
             .Where(x =>
                 x.Payment.BranchId == branchId &&
                 x.ReversedAt >= startUtc &&

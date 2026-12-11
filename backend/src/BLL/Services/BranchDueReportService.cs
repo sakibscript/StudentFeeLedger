@@ -1,4 +1,4 @@
-﻿
+
 using BLL.DTOs;
 using DAL.Interfaces;
 
@@ -49,6 +49,7 @@ public class BranchDueReportService
                 MobileNumber = student.Mobile,
                 Email = student.Email,
                 Address = student.Address,
+                ProgramName = student.Program?.Name ?? string.Empty,
 
                 TotalPayable = student.TotalPayable,
                 TotalPaid = totalPaid,

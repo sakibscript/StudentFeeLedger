@@ -1,4 +1,4 @@
-﻿
+
 using DAL.EF;
 using DAL.Entities;
 using DAL.Interfaces;
@@ -27,6 +27,7 @@ public class BranchDueReportRepo : IBranchDueReportRepo
         return await _context.Students
             .AsNoTracking()
             .Where(x => x.BranchId == branchId)
+            .Include(x => x.Program)
             .Include(x => x.Payments)
                 .ThenInclude(x => x.Reversal)
             .OrderBy(x => x.Name)

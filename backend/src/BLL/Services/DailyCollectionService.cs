@@ -57,6 +57,16 @@ public class DailyCollectionService
                 StudentName = payment.Student.Name,
                 Amount = payment.Amount,
                 ReceivedAt = payment.ReceivedAt,
+                CreatedAt = payment.CreatedAt,
+                PaymentMethod = payment.PaymentMethod,
+                BankName = payment.BankName,
+                ChequeNumber = payment.ChequeNumber,
+                ChequeDate = payment.ChequeDate,
+                ChequeStatus = payment.ChequeStatus,
+                ChequeStatusUpdatedAt = payment.ChequeStatusUpdatedAt,
+                TransactionId = payment.TransactionId,
+                ProviderName = payment.ProviderName,
+                SenderMobileNumber = payment.SenderMobileNumber,
                 IsReversed = payment.Reversal != null
             }).ToList();
 
@@ -66,6 +76,8 @@ public class DailyCollectionService
                 ReversalId = reversal.Id,
                 PaymentId = reversal.PaymentId,
                 ReceiptNumber = reversal.Payment.ReceiptNumber,
+                StudentName = reversal.Payment.Student.Name,
+                PaymentMethod = reversal.Payment.PaymentMethod,
                 Amount = reversal.Payment.Amount,
                 ReversedAt = reversal.ReversedAt,
                 Reason = reversal.Reason

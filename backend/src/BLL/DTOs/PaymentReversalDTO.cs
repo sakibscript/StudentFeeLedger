@@ -10,6 +10,10 @@ namespace BLL.DTOs
 
         public string ReceiptNumber { get; set; } = string.Empty;
 
+        public string StudentName { get; set; } = string.Empty;
+
+        public string PaymentMethod { get; set; } = string.Empty;
+
         public decimal Amount { get; set; }
 
         public DateTime ReversedAt { get; set; }
