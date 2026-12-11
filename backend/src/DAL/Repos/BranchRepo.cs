@@ -1,4 +1,3 @@
-﻿
 using DAL.EF;
 using DAL.Entities;
 using DAL.Interfaces;
@@ -23,7 +22,7 @@ namespace DAL.Repos
                 .ToListAsync();
         }
 
-        public async Task<Branch> GetById(long id)
+        public async Task<Branch?> GetById(long id)
         {
             return await _context.Branches
                 .AsNoTracking()
@@ -36,10 +35,17 @@ namespace DAL.Repos
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> IsCodeExists(string code)
+        public async Task<bool> Update(Branch branch)
         {
-            return await _context.Branches
-                .AnyAsync(x => x.Code.ToLower() == code.ToLower());
+            _context.Branches.Update(branch);
+            return await _context.SaveChangesAsync() > 0;
+        }
+
+        public async Task<bool> IsCodeExists(string code, long? excludeBranchId = null)
+        {
+            return await _context.Branches.AnyAsync(x =>
+                x.Code.ToLower() == code.ToLower() &&
+                (!excludeBranchId.HasValue || x.Id != excludeBranchId.Value));
         }
     }
 }

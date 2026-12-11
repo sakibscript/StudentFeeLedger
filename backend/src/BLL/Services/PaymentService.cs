@@ -165,6 +165,11 @@ public class PaymentService
         if (value.Value.Kind == DateTimeKind.Utc)
             return value.Value;
 
-        return DateTime.SpecifyKind(value.Value, DateTimeKind.Unspecified).AddHours(-6);
+        // The UI submits a date/time without an offset as Bangladesh local time.
+        // Convert that wall-clock value to UTC and explicitly mark the resulting
+        // DateTime as UTC for Npgsql timestamp with time zone columns.
+        DateTime dhakaLocal = DateTime.SpecifyKind(value.Value, DateTimeKind.Unspecified);
+        DateTime utc = dhakaLocal.AddHours(-6);
+        return DateTime.SpecifyKind(utc, DateTimeKind.Utc);
     }
 }

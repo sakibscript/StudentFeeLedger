@@ -28,6 +28,10 @@ public class PaymentRepo : IPaymentRepo
         if (student == null)
             throw new KeyNotFoundException("Student not found.");
 
+        // Payments cannot be backdated to a day before the student's admission.
+        if (payment.ReceivedAt.AddHours(6).Date < student.AdmittedAt.AddHours(6).Date)
+            throw new InvalidOperationException("Payment date cannot be earlier than the student's admission date.");
+
         // Validate branch ID for the 10-digit receipt format.
         if (student.BranchId < 1 || student.BranchId > 99)
             throw new InvalidOperationException(

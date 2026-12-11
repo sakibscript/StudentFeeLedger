@@ -57,6 +57,28 @@ public class PaymentServiceTests
         Assert.Equal("0000000001", result.ReceiptNumber);
     }
 
+
+    [Fact]
+    public async Task CreateAsync_ShouldConvertDhakaUnspecifiedReceivedAtToUtc()
+    {
+        Payment? captured = null;
+        _paymentRepo
+            .Setup(x => x.CreateAsync(10, It.IsAny<Payment>()))
+            .Callback<long, Payment>((_, payment) => captured = payment)
+            .ReturnsAsync((long _, Payment payment) => payment);
+
+        await _service.CreateAsync(10, new CreatePaymentDTO
+        {
+            Amount = 1000,
+            PaymentMethod = "Cash",
+            ReceivedAt = new DateTime(2026, 12, 11, 0, 0, 0, DateTimeKind.Unspecified)
+        });
+
+        Assert.NotNull(captured);
+        Assert.Equal(DateTimeKind.Utc, captured!.ReceivedAt.Kind);
+        Assert.Equal(new DateTime(2026, 12, 10, 18, 0, 0, DateTimeKind.Utc), captured.ReceivedAt);
+    }
+
     // 2. Cheque Payment
 
     [Fact]
